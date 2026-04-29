@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduInsight — AI Learning Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1528;
+  --bg3: #141c35;
+  --card: #1a2340;
+  --card2: #1f2a4a;
+  --border: #2a3a60;
+  --accent: #4f8ef7;
+  --accent2: #7c3aed;
+  --accent3: #10b981;
+  --accent4: #f59e0b;
+  --accent5: #ef4444;
+  --text: #e8edf8;
+  --text2: #8899bb;
+  --text3: #556080;
+  --glow: rgba(79,142,247,0.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ========== SPLASH ========== */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:24px;
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+#splash.hide{opacity:0;transform:scale(1.04);pointer-events:none;}
+.splash-logo{
+  width:90px;height:90px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:28px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#fff;
+  box-shadow:0 0 60px rgba(79,142,247,0.5);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(79,142,247,0.4);}50%{box-shadow:0 0 80px rgba(79,142,247,0.7);}}
+.splash-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;letter-spacing:-1px;}
+.splash-title span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.splash-bar{width:200px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.splash-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;animation:load 2s ease forwards;}
+@keyframes load{from{width:0;}to{width:100%;}}
+.splash-sub{color:var(--text2);font-size:13px;letter-spacing:2px;text-transform:uppercase;}
+
+/* ========== LOGIN PAGE ========== */
+#login-page{
+  position:fixed;inset:0;z-index:9998;
+  background:var(--bg);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+#login-page.show{display:flex;}
+.login-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  width:100%;max-width:900px;min-height:560px;
+  background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,0.6);
+}
+.login-left{
+  background:linear-gradient(145deg,#0f1f4a,#1a0f3a);
+  padding:48px;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.login-left::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,142,247,0.3),transparent 70%);
+}
+.login-left::after{
+  content:'';position:absolute;bottom:-40px;left:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,0.3),transparent 70%);
+}
+.ll-logo{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff;
+  margin-bottom:32px;position:relative;z-index:1;
+}
+.ll-brand{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;margin-bottom:12px;position:relative;z-index:1;}
+.ll-brand span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ll-desc{color:var(--text2);font-size:14px;line-height:1.7;position:relative;z-index:1;}
+.ll-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;position:relative;z-index:1;}
+.ll-tag{
+  background:rgba(79,142,247,0.15);border:1px solid rgba(79,142,247,0.3);
+  color:var(--accent);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.5px;
+}
+.login-right{padding:48px;display:flex;flex-direction:column;justify-content:center;}
+.lr-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px;}
+.lr-sub{color:var(--text2);font-size:13px;margin-bottom:36px;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase;}
+.form-group input{
+  width:100%;padding:14px 16px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:14px;
+  outline:none;transition:all 0.2s;
+}
+.form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,0.1);}
+.form-group input::placeholder{color:var(--text3);}
+.btn-login{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;border-radius:12px;color:#fff;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;letter-spacing:0.3px;
+  margin-top:8px;
+}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,142,247,0.4);}
+.demo-hint{margin-top:20px;text-align:center;color:var(--text2);font-size:12px;}
+.demo-hint span{color:var(--accent);font-weight:600;cursor:pointer;}
+.demo-hint span:hover{text-decoration:underline;}
+
+/* ========== MAIN APP ========== */
+#app{display:none;min-height:100vh;}
+#app.show{display:flex;}
+
+/* ========== SIDEBAR ========== */
+.sidebar{
+  width:260px;min-height:100vh;
+  background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;z-index:100;
+}
+.sb-brand{padding:24px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.sb-logo{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.sb-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;}
+.sb-name span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sb-nav{flex:1;padding:12px 0;overflow-y:auto;}
+.nav-section{padding:8px 20px 4px;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 20px;cursor:pointer;
+  transition:all 0.15s;position:relative;
+  font-size:13px;font-weight:500;color:var(--text2);
+  margin:1px 8px;border-radius:10px;
+}
+.nav-item:hover{background:rgba(79,142,247,0.08);color:var(--text);}
+.nav-item.active{background:rgba(79,142,247,0.15);color:var(--accent);}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:60%;background:var(--accent);border-radius:0 2px 2px 0;}
+.nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
+.sb-footer{padding:16px 20px;border-top:1px solid var(--border);}
+.sb-user{display:flex;align-items:center;gap:10px;}
+.sb-avatar{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:#fff;flex-shrink:0;
+}
+.sb-uname{font-size:13px;font-weight:600;}
+.sb-urole{font-size:11px;color:var(--text2);}
+.btn-logout{
+  margin-left:auto;background:none;border:1px solid var(--border);
+  color:var(--text2);padding:6px 10px;border-radius:8px;
+  font-size:11px;cursor:pointer;transition:all 0.2s;
+}
+.btn-logout:hover{border-color:var(--accent5);color:var(--accent5);}
+
+/* ========== MAIN CONTENT ========== */
+.main{margin-left:260px;flex:1;padding:0;}
+.page{display:none;padding:32px;animation:fadeIn 0.3s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ========== COMMON ========== */
+.page-header{margin-bottom:32px;}
+.page-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:6px;}
+.page-sub{color:var(--text2);font-size:14px;}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.5px;}
+.badge-blue{background:rgba(79,142,247,0.15);color:var(--accent);border:1px solid rgba(79,142,247,0.3);}
+.badge-green{background:rgba(16,185,129,0.15);color:var(--accent3);border:1px solid rgba(16,185,129,0.3);}
+.badge-yellow{background:rgba(245,158,11,0.15);color:var(--accent4);border:1px solid rgba(245,158,11,0.3);}
+.badge-purple{background:rgba(124,58,237,0.15);color:var(--accent2);border:1px solid rgba(124,58,237,0.3);}
+.badge-red{background:rgba(239,68,68,0.15);color:var(--accent5);border:1px solid rgba(239,68,68,0.3);}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;}
+.card-sm{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+
+/* ========== DASHBOARD ========== */
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:20px;display:flex;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;transition:transform 0.2s;
+}
+.stat-card:hover{transform:translateY(-3px);}
+.stat-card::before{content:'';position:absolute;inset:0;opacity:0.06;pointer-events:none;}
+.stat-card.blue::before{background:linear-gradient(135deg,var(--accent),transparent);}
+.stat-card.green::before{background:linear-gradient(135deg,var(--accent3),transparent);}
+.stat-card.purple::before{background:linear-gradient(135deg,var(--accent2),transparent);}
+.stat-card.yellow::before{background:linear-gradient(135deg,var(--accent4),transparent);}
+.stat-icon{font-size:24px;}
+.stat-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;}
+.stat-label{font-size:12px;color:var(--text2);font-weight:500;}
+.stat-change{font-size:11px;color:var(--accent3);}
+
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.qa-btn{
+  background:var(--card2);border:1px solid var(--border);border-radius:12px;
+  padding:16px;cursor:pointer;transition:all 0.2s;text-align:center;
+  font-size:13px;font-weight:600;color:var(--text2);
+}
+.qa-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(79,142,247,0.08);}
+.qa-icon{font-size:22px;margin-bottom:8px;}
+
+/* ========== PROGRESS BAR ========== */
+.prog-wrap{margin:12px 0;}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;}
+.prog-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+
+/* ========== CHART ========== */
+.chart-container{position:relative;height:200px;display:flex;align-items:flex-end;gap:8px;padding:0 8px;}
+.chart-bar{
+  flex:1;border-radius:6px 6px 0 0;
+  background:linear-gradient(to top,var(--accent),var(--accent2));
+  transition:height 1s cubic-bezier(.4,0,.2,1);
+  cursor:pointer;position:relative;min-width:24px;
+}
+.chart-bar:hover{filter:brightness(1.2);}
+.chart-bar::after{
+  content:attr(data-val);
+  position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:700;color:var(--text2);white-space:nowrap;
+}
+.chart-labels{display:flex;gap:8px;padding:4px 8px 0;font-size:10px;color:var(--text3);}
+.chart-labels span{flex:1;text-align:center;}
+
+/* ========== KUESIONER ========== */
+.q-step{display:none;}
+.q-step.active{display:block;}
+.q-progress{
+  height:4px;background:var(--border);border-radius:2px;margin-bottom:32px;overflow:hidden;
+}
+.q-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width 0.5s ease;}
+.q-num{font-size:12px;color:var(--text2);margin-bottom:24px;font-weight:600;}
+.q-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;}
+.q-desc{color:var(--text2);font-size:13px;margin-bottom:28px;line-height:1.6;}
+.q-options{display:flex;flex-direction:column;gap:10px;}
+.q-option{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:14px 18px;cursor:pointer;transition:all 0.2s;
+  font-size:14px;display:flex;align-items:center;gap:12px;
+}
+.q-option:hover{border-color:var(--accent);background:rgba(79,142,247,0.06);}
+.q-option.selected{border-color:var(--accent);background:rgba(79,142,247,0.12);color:var(--accent);}
+.q-option-icon{font-size:18px;}
+.q-slider-wrap{padding:8px 0;}
+.q-slider{width:100%;accent-color:var(--accent);cursor:pointer;}
+.q-slider-val{text-align:center;font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:500;color:var(--accent);margin-top:16px;}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;}
+.btn-prev,.btn-next,.btn-submit{
+  padding:12px 28px;border-radius:12px;border:none;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;
+}
+.btn-prev{background:var(--bg2);border:1px solid var(--border);color:var(--text2);}
+.btn-prev:hover{border-color:var(--text);color:var(--text);}
+.btn-next,.btn-submit{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.btn-next:hover,.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,142,247,0.4);}
+
+/* ========== HASIL ANALISIS ========== */
+.cluster-card{
+  background:linear-gradient(135deg,rgba(79,142,247,0.1),rgba(124,58,237,0.1));
+  border:1px solid rgba(79,142,247,0.3);border-radius:16px;padding:28px;
+  text-align:center;margin-bottom:24px;
+}
+.cluster-badge{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;
+  padding:6px 18px;border-radius:20px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;display:inline-block;margin-bottom:16px;
+}
+.cluster-name{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px;}
+.cluster-desc{color:var(--text2);font-size:14px;line-height:1.7;}
+.score-ring{
+  width:140px;height:140px;border-radius:50%;
+  background:conic-gradient(var(--accent) 0deg, var(--accent2) var(--deg, 270deg), var(--border) var(--deg, 270deg) 360deg);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto;position:relative;
+}
+.score-ring::before{
+  content:'';position:absolute;
+  width:108px;height:108px;border-radius:50%;background:var(--bg);
+}
+.score-ring-val{position:relative;z-index:1;text-align:center;}
+.score-ring-num{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;}
+.score-ring-label{font-size:10px;color:var(--text2);}
+
+/* ========== REKOMENDASI ========== */
+.channel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.channel-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;transition:all 0.2s;cursor:pointer;
+}
+.channel-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 40px rgba(79,142,247,0.15);}
+.ch-img{
+  height:120px;display:flex;align-items:center;justify-content:center;
+  font-size:48px;position:relative;overflow:hidden;
+}
+.ch-body{padding:16px;}
+.ch-subject{font-size:10px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.ch-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;}
+.ch-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+.ch-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,0,0,0.12);border:1px solid rgba(255,50,50,0.3);
+  color:#ff4444;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;
+  text-decoration:none;transition:all 0.2s;
+}
+.ch-btn:hover{background:rgba(255,0,0,0.22);transform:translateY(-1px);}
+
+/* ========== INSIGHT ========== */
+.insight-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+.factor-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+.factor-item:last-child{border-bottom:none;}
+.factor-rank{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(79,142,247,0.15);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.factor-info{flex:1;}
+.factor-name{font-size:13px;font-weight:600;margin-bottom:4px;}
+.factor-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.factor-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.factor-pct{font-size:12px;color:var(--accent);font-weight:700;font-family:'JetBrains Mono',monospace;}
+
+/* ========== SIMULASI ========== */
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+.sim-control{display:flex;flex-direction:column;gap:20px;}
+.sim-row{display:flex;flex-direction:column;gap:8px;}
+.sim-row label{font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;}
+.sim-row input[type=range]{width:100%;accent-color:var(--accent);}
+.sim-val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);font-weight:500;}
+.sim-result{text-align:center;}
+.sim-score{
+  width:180px;height:180px;border-radius:50%;margin:0 auto 20px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:conic-gradient(var(--accent3) 0deg, var(--accent) var(--sdeg,270deg), var(--border) var(--sdeg,270deg) 360deg);
+  position:relative;
+}
+.sim-score::before{content:'';position:absolute;width:140px;height:140px;border-radius:50%;background:var(--bg);}
+.sim-score-val{position:relative;z-index:1;}
+.sim-score-num{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;}
+.sim-score-lbl{font-size:11px;color:var(--text2);}
+.sim-delta{padding:10px 20px;border-radius:12px;font-size:13px;font-weight:600;display:inline-block;}
+.sim-delta.up{background:rgba(16,185,129,0.12);color:var(--accent3);}
+.sim-delta.same{background:rgba(245,158,11,0.12);color:var(--accent4);}
+
+/* ========== RIWAYAT ========== */
+.history-item{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:10px;
+  transition:all 0.2s;cursor:pointer;
+}
+.history-item:hover{border-color:var(--accent);transform:translateX(4px);}
+.hi-date{min-width:90px;text-align:center;}
+.hi-d{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:500;color:var(--accent);}
+.hi-m{font-size:11px;color:var(--text2);}
+.hi-divider{width:1px;height:48px;background:var(--border);}
+.hi-info{flex:1;}
+.hi-cluster{font-size:12px;color:var(--text2);margin-bottom:4px;}
+.hi-score{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+.hi-tags{display:flex;gap:6px;margin-top:6px;}
+.hi-arrow{color:var(--text3);font-size:18px;}
+
+/* ========== PROGRESS TRACKER ========== */
+.track-chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:0;}
+.track-line{position:absolute;inset:0;pointer-events:none;}
+.progress-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;}
+.pi-icon{font-size:24px;}
+.pi-info{flex:1;}
+.pi-name{font-size:13px;font-weight:600;margin-bottom:6px;}
+
+/* ========== GAMIFIKASI ========== */
+.xp-bar-wrap{background:var(--bg);border-radius:8px;overflow:hidden;height:16px;margin:8px 0;}
+.xp-bar{height:100%;background:linear-gradient(90deg,var(--accent4),var(--accent));border-radius:8px;}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;}
+.badge-item{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:16px;text-align:center;transition:all 0.2s;
+}
+.badge-item.unlocked{border-color:var(--accent4);}
+.badge-item:hover{transform:translateY(-3px);}
+.badge-emoji{font-size:32px;margin-bottom:8px;display:block;}
+.badge-bname{font-size:11px;font-weight:700;margin-bottom:4px;}
+.badge-bdesc{font-size:10px;color:var(--text2);}
+.badge-locked{opacity:0.4;filter:grayscale(0.8);}
+.level-card{
+  background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.1));
+  border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:24px;text-align:center;
+}
+.level-num{font-family:'Syne',sans-serif;font-size:60px;font-weight:800;color:var(--accent4);line-height:1;}
+.level-name{font-size:16px;font-weight:700;margin-top:8px;}
+.level-sub{font-size:12px;color:var(--text2);margin-top:4px;}
+
+/* ========== ABOUT / TENTANG ========== */
+.about-hero{
+  background:linear-gradient(135deg,rgba(79,142,247,0.08),rgba(124,58,237,0.08));
+  border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center;
+  margin-bottom:28px;
+}
+.about-logo{
+  width:80px;height:80px;margin:0 auto 20px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:24px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:#fff;
+}
+.about-name{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin-bottom:8px;}
+.about-tagline{color:var(--text2);font-size:15px;line-height:1.7;max-width:500px;margin:0 auto;}
+.algo-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px;}
+.algo-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.algo-desc{color:var(--text2);font-size:13px;line-height:1.8;}
+.algo-steps{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+.algo-step{
+  display:flex;align-items:flex-start;gap:12px;padding:12px;
+  background:var(--bg2);border-radius:10px;border:1px solid var(--border);
+}
+.algo-step-num{
+  width:24px;height:24px;border-radius:6px;
+  background:rgba(79,142,247,0.15);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+}
+.algo-step-text{font-size:12px;color:var(--text2);line-height:1.6;}
+.vm-card{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.vm-item{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.vm-icon{font-size:28px;margin-bottom:12px;}
+.vm-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;}
+.vm-desc{font-size:12px;color:var(--text2);line-height:1.7;}
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.tech-tag{
+  background:var(--bg2);border:1px solid var(--border);
+  padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;
+  font-family:'JetBrains Mono',monospace;color:var(--accent);
+}
+
+/* ========== PROCESSING MODAL ========== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+}
+.modal-overlay.show{display:flex;}
+.modal-box{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:48px 40px;text-align:center;max-width:360px;width:100%;
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-spinner{
+  width:60px;height:60px;border-radius:50%;
+  border:3px solid var(--border);
+  border-top-color:var(--accent);border-right-color:var(--accent2);
+  animation:spin 0.8s linear infinite;
+  margin:0 auto 24px;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:8px;}
+.modal-sub{font-size:13px;color:var(--text2);line-height:1.6;}
+.modal-steps{display:flex;flex-direction:column;gap:8px;margin-top:20px;text-align:left;}
+.modal-step{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text2);}
+.modal-step-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background 0.3s;
+}
+.modal-step-dot.done{background:var(--accent3);}
+.modal-step-dot.active{background:var(--accent);animation:blink 0.8s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:900px){
+  .login-wrap{grid-template-columns:1fr;}
+  .login-left{display:none;}
+  .sidebar{transform:translateX(-100%);transition:transform 0.3s;}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .grid-4{grid-template-columns:1fr 1fr;}
+  .grid-3{grid-template-columns:1fr 1fr;}
+  .insight-grid,.sim-grid,.vm-card{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+  .page{padding:20px 16px;}
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--text3);}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo"><img src="logo.png" style="width:70px;height:70px;object-fit:contain;border-radius:16px;"></div>
+  <div class="splash-title">Edu<span>Insight</span></div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+  <div class="splash-sub">AI Learning Analytics Platform</div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login-page">
+  <div class="login-wrap">
+    <div class="login-left">
+      <div class="ll-logo"><img src="logo.png" style="width:44px;height:44px;object-fit:contain;border-radius:10px;"></div>
+      <div class="ll-brand">Edu<span>Insight</span></div>
+      <p class="ll-desc">Platform analisis performa belajar berbasis kecerdasan buatan. Temukan gaya belajarmu dan prediksi hasil akademikmu dengan teknologi Machine Learning.</p>
+      <div class="ll-tags">
+        <span class="ll-tag">K-Means Clustering</span>
+        <span class="ll-tag">SVM Prediction</span>
+        <span class="ll-tag">Personal AI</span>
+        <span class="ll-tag">Real-time Insight</span>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="lr-title">Selamat Datang</div>
+      <div class="lr-sub">Masuk ke akun EduInsight kamu</div>
+      <div class="form-group">
+        <label>Email / Username</label>
+        <input type="text" id="login-email" placeholder="contoh@email.com atau username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="Masukkan password">
+      </div>
+      <button class="btn-login" onclick="doLogin()">Login</button>
+      <div class="demo-hint">
+        Belum punya akun? <span onclick="fillDemo()">Coba akun demo</span>
+      </div>
+      <div id="login-err" style="color:#ef4444;font-size:12px;margin-top:12px;display:none;text-align:center;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo"><img src="logo.png" style="width:28px;height:28px;object-fit:contain;border-radius:6px;"></div>
+      <div>
+        <div class="sb-name">Edu<span>Insight</span></div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="nav-section">Utama</div>
+      <div class="nav-item active" onclick="showPage('dashboard')"><span class="nav-icon">🏠</span>Dashboard</div>
+      <div class="nav-item" onclick="showPage('kuesioner')"><span class="nav-icon">📝</span>Kuesioner</div>
+      <div class="nav-item" onclick="showPage('hasil')"><span class="nav-icon">🎯</span>Hasil Analisis</div>
+      <div class="nav-section">Fitur</div>
+      <div class="nav-item" onclick="showPage('rekomendasi')"><span class="nav-icon">📚</span>Rekomendasi</div>
+      <div class="nav-item" onclick="showPage('insight')"><span class="nav-icon">💡</span>Insight & Analitik</div>
+      <div class="nav-item" onclick="showPage('simulasi')"><span class="nav-icon">🔮</span>Simulasi Nilai</div>
+      <div class="nav-section">Tracking</div>
+      <div class="nav-item" onclick="showPage('riwayat')"><span class="nav-icon">📋</span>Riwayat</div>
+      <div class="nav-item" onclick="showPage('progress')"><span class="nav-icon">📈</span>Progress Tracker</div>
+      <div class="nav-item" onclick="showPage('gamifikasi')"><span class="nav-icon">🎮</span>Gamifikasi</div>
+      <div class="nav-section">Info</div>
+      <div class="nav-item" onclick="showPage('tentang')"><span class="nav-icon">ℹ️</span>Tentang Aplikasi</div>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-av">A</div>
+        <div>
+          <div class="sb-uname" id="sb-name">Ahmad</div>
+          <div class="sb-urole">Siswa Aktif</div>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">↩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title">Dashboard</div>
+        <div class="page-sub">Selamat datang kembali, <span id="dash-name" style="color:var(--accent);font-weight:700;">Ahmad</span>! Ini ringkasan performa belajarmu.</div>
+      </div>
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="stat-card blue">
+         
+          <div class="stat-val">4.5</div>
+          <div class="stat-label">Jam Belajar / Hari</div>
+          <div class="stat-change">↑ +0.5 dari minggu lalu</div>
+        </div>
+        <div class="stat-card green">
+        
+          <div class="stat-val">82</div>
+          <div class="stat-label">Prediksi Nilai SVM</div>
+          <div class="stat-change">↑ Naik 5 poin</div>
+        </div>
+        <div class="stat-card purple">
+         
+          <div class="stat-val">B</div>
+          <div class="stat-label">Tipe Belajar</div>
+          <div class="stat-change">Cluster B — Aktif</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-val">12</div>
+          <div class="stat-label">Hari Streak</div>
+          <div class="stat-change">Personal record!</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Perkembangan Nilai</div>
+          <div class="chart-container" id="dash-chart">
+            <div class="chart-bar" data-val="68" style="height:68%;--h:68%;"></div>
+            <div class="chart-bar" data-val="72" style="height:72%;"></div>
+            <div class="chart-bar" data-val="70" style="height:70%;"></div>
+            <div class="chart-bar" data-val="75" style="height:75%;"></div>
+            <div class="chart-bar" data-val="78" style="height:78%;"></div>
+            <div class="chart-bar" data-val="82" style="height:82%;background:linear-gradient(to top,var(--accent3),var(--accent));"></div>
+          </div>
+          <div class="chart-labels">
+            <span>Okt</span><span>Nov</span><span>Des</span><span>Jan</span><span>Feb</span><span>Mar</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Profil Belajar</div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Fokus Belajar</span><span style="color:var(--accent)">8/10</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:80%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Konsistensi</span><span style="color:var(--accent3)">75%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:75%;background:linear-gradient(90deg,var(--accent3),#06b6d4);"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Frekuensi Latihan</span><span style="color:var(--accent4)">60%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:60%;background:linear-gradient(90deg,var(--accent4),var(--accent5));"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Performa Keseluruhan</span><span style="color:var(--accent2)">82%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:82%;background:linear-gradient(90deg,var(--accent2),var(--accent));"></div></div>
+          </div>
+          <div class="quick-actions">
+            <div class="qa-btn" onclick="showPage('kuesioner')"><div class="qa-icon">📝</div>Isi Kuesioner</div>
+            <div class="qa-btn" onclick="showPage('rekomendasi')"><div class="qa-icon">📚</div>Lihat Rekomendasi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KUESIONER -->
+    <div class="page" id="page-kuesioner">
+      <div class="page-header">
+        <div class="page-title">Kuesioner Belajar</div>
+        <div class="page-sub">Jawab pertanyaan berikut untuk analisis ML yang akurat</div>
+      </div>
+      <div class="card" style="max-width:680px;margin:0 auto;">
+        <div class="q-progress"><div class="q-prog-fill" id="q-prog" style="width:20%;"></div></div>
+        
+        <!-- Step 1 -->
+        <div class="q-step active" id="q-step-1">
+          <div class="q-num">Pertanyaan 1 dari 5</div>
+          <div class="q-title">Berapa jam kamu belajar per hari?</div>
+          <div class="q-desc">Hitung rata-rata waktu belajar efektif kamu, termasuk membaca, mengerjakan tugas, dan latihan soal.</div>
+          <div class="q-slider-wrap">
+            <input type="range" class="q-slider" id="q-hours" min="0" max="12" step="0.5" value="3" oninput="document.getElementById('q-hours-val').textContent=this.value+' jam'">
+            <div class="q-slider-val" id="q-hours-val">3 jam</div>
+          </div>
+          <div class="q-nav">
+            <div></div>
+            <button class="btn-next" onclick="nextStep(1)">Lanjut →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="q-step" id="q-step-2">
+          <div class="q-num">Pertanyaan 2 dari 5</div>
+          <div class="q-title">Metode belajar yang kamu suka?</div>
+          <div class="q-desc">Pilih metode belajar yang paling sering kamu gunakan dan paling efektif untukmu.</div>
+          <div class="q-options">
+            <div class="q-option" onclick="selectOpt(this,'q-method','video')"><span class="q-option-icon"></span>Menonton video/tutorial</div>
+            <div class="q-option" onclick="selectOpt(this,'q-method','buku')"><span class="q-option-icon"></span>Membaca buku/materi</div>
+            <div class="q-option" onclick="selectOpt(this,'q-method','latihan')"><span class="q-option-icon"></span>Mengerjakan soal latihan</div>
+            <div class="q-option" onclick="selectOpt(this,'q-method','diskusi')"><span class="q-option-icon"></span>Diskusi dan belajar kelompok</div>
+          </div>
+          <div class="q-nav">
+            <button class="btn-prev" onclick="prevStep(2)">← Kembali</button>
+            <button class="btn-next" onclick="nextStep(2)">Lanjut →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="q-step" id="q-step-3">
+          <div class="q-num">Pertanyaan 3 dari 5</div>
+          <div class="q-title">Tingkat fokus saat belajar?</div>
+          <div class="q-desc">Seberapa fokus kamu saat belajar? Apakah sering teralihkan atau bisa konsentrasi penuh?</div>
+          <div class="q-slider-wrap">
+            <input type="range" class="q-slider" id="q-focus" min="1" max="10" step="1" value="7" oninput="updateFocusLabel(this.value)">
+            <div class="q-slider-val" id="q-focus-val">7 / 10</div>
+            <div id="q-focus-lbl" style="text-align:center;color:var(--text2);font-size:12px;margin-top:8px;">Cukup Fokus</div>
+          </div>
+          <div class="q-nav">
+            <button class="btn-prev" onclick="prevStep(3)">← Kembali</button>
+            <button class="btn-next" onclick="nextStep(3)">Lanjut →</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="q-step" id="q-step-4">
+          <div class="q-num">Pertanyaan 4 dari 5</div>
+          <div class="q-title">Berapa nilai ujian terakhirmu?</div>
+          <div class="q-desc">Masukkan nilai rata-rata ujian atau nilai rapor terakhirmu (skala 0–100).</div>
+          <div class="q-slider-wrap">
+            <input type="range" class="q-slider" id="q-prev" min="0" max="100" step="1" value="75" oninput="document.getElementById('q-prev-val').textContent=this.value">
+            <div class="q-slider-val" id="q-prev-val">75</div>
+          </div>
+          <div class="q-nav">
+            <button class="btn-prev" onclick="prevStep(4)">← Kembali</button>
+            <button class="btn-next" onclick="nextStep(4)">Lanjut →</button>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="q-step" id="q-step-5">
+          <div class="q-num">Pertanyaan 5 dari 5</div>
+          <div class="q-title">Seberapa konsisten belajarmu?</div>
+          <div class="q-desc">Pilih yang paling menggambarkan kebiasaan belajarmu sehari-hari.</div>
+          <div class="q-options">
+            <div class="q-option" onclick="selectOpt(this,'q-consistency','sangat')"><span class="q-option-icon">Sangat konsisten — belajar setiap hari</div>
+            <div class="q-option" onclick="selectOpt(this,'q-consistency','cukup')"><span class="q-option-icon">Cukup konsisten — 4–5 hari/minggu</div>
+            <div class="q-option" onclick="selectOpt(this,'q-consistency','kadang')"><span class="q-option-icon">Kadang-kadang — 2–3 hari/minggu</div>
+            <div class="q-option" onclick="selectOpt(this,'q-consistency','jarang')"><span class="q-option-icon">Jarang — hanya saat menjelang ujian</div>
+          </div>
+          <div class="q-nav">
+            <button class="btn-prev" onclick="prevStep(5)">← Kembali</button>
+            <button class="btn-submit" onclick="submitQuestionnaire()">Analisis Sekarang!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HASIL ANALISIS -->
+    <div class="page" id="page-hasil">
+      <div class="page-header">
+        <div class="page-title">Hasil Analisis</div>
+        <div class="page-sub">Hasil K-Means Clustering & SVM Prediction untukmu</div>
+      </div>
+      <div class="cluster-card">
+        <div class="cluster-badge">Cluster B — Visual Learner</div>
+        <div class="cluster-name">Pelajar Visual Aktif</div>
+        <div class="cluster-desc">Kamu termasuk dalam kelompok pelajar yang belajar paling efektif melalui visualisasi, diagram, dan konten multimedia. Kamu cenderung aktif dan terlibat langsung dalam proses belajar.</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:20px;">Prediksi Nilai (SVM)</div>
+          <div class="score-ring" style="--deg:295deg;">
+            <div class="score-ring-val">
+              <div class="score-ring-num" id="hasil-score">82</div>
+              <div class="score-ring-label">/ 100</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <span class="badge badge-green">✓ Prediksi Akurat</span>
+          </div>
+          <div style="color:var(--text2);font-size:12px;margin-top:12px;">Model SVM (Support Vector Machine) memprediksikan nilai ujian kamu berdasarkan pola belajar yang diinput.</div>
+        </div>
+        <div class="card">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Detail Cluster</div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Visual Learning</span><span style="color:var(--accent)">92%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:92%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Keaktifan Belajar</span><span style="color:var(--accent3)">85%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:85%;background:linear-gradient(90deg,var(--accent3),#06b6d4);"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Konsistensi</span><span style="color:var(--accent4)">75%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:75%;background:linear-gradient(90deg,var(--accent4),var(--accent5));"></div></div>
+          </div>
+          <div style="margin-top:16px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:12px;">Karakteristik Kamu</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge-blue">Visual Learner</span>
+            <span class="badge badge-green">Aktif & Engaged</span>
+            <span class="badge badge-purple">Multimedia Preferred</span>
+            <span class="badge badge-yellow">Collaborative</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Pipeline ML yang Digunakan</div>
+        <div style="display:flex;align-items:center;gap:0;overflow-x:auto;padding-bottom:8px;">
+          <div style="text-align:center;min-width:120px;padding:12px;">
+            <div style="font-size:24px;margin-bottom:8px;">📥</div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px;">Input Data</div>
+            <div style="font-size:10px;color:var(--text2);">5 fitur kuesioner</div>
+          </div>
+          <div style="color:var(--text3);font-size:20px;">→</div>
+          <div style="text-align:center;min-width:120px;padding:12px;">
+            <div style="font-size:24px;margin-bottom:8px;">⚙️</div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px;">Preprocessing</div>
+            <div style="font-size:10px;color:var(--text2);">Normalisasi data</div>
+          </div>
+          <div style="color:var(--text3);font-size:20px;">→</div>
+          <div style="text-align:center;min-width:120px;padding:12px;background:rgba(79,142,247,0.08);border-radius:12px;">
+            <div style="font-size:24px;margin-bottom:8px;">🔵</div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px;">K-Means</div>
+            <div style="font-size:10px;color:var(--accent);">Clustering tipe</div>
+          </div>
+          <div style="color:var(--text3);font-size:20px;">→</div>
+          <div style="text-align:center;min-width:120px;padding:12px;background:rgba(124,58,237,0.08);border-radius:12px;">
+            <div style="font-size:24px;margin-bottom:8px;">🟣</div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px;">SVM</div>
+            <div style="font-size:10px;color:var(--accent2);">Prediksi nilai</div>
+          </div>
+          <div style="color:var(--text3);font-size:20px;">→</div>
+          <div style="text-align:center;min-width:120px;padding:12px;">
+            <div style="font-size:24px;margin-bottom:8px;">📊</div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px;">Output</div>
+            <div style="font-size:10px;color:var(--accent3);">Insight + Rekomendasi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REKOMENDASI -->
+    <div class="page" id="page-rekomendasi">
+      <div class="page-header">
+        <div class="page-title">Rekomendasi Belajar</div>
+        <div class="page-sub">Channel YouTube terbaik berdasarkan tipe belajarmu</div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <span class="badge badge-blue">Disesuaikan untuk: Visual Learner (Cluster B)</span>
+      </div>
+      <div class="channel-grid" id="channel-grid">
+        <!-- diisi JS -->
+      </div>
+    </div>
+
+    <!-- INSIGHT -->
+    <div class="page" id="page-insight">
+      <div class="page-header">
+        <div class="page-title">Insight & Analitik</div>
+        <div class="page-sub">Analisis mendalam pola belajar dan perbandingan dengan siswa lain</div>
+      </div>
+      <div class="insight-grid">
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Perbandingan dengan Rata-rata Siswa</div>
+            <div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:20px;">
+              <div>
+                <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">Kamu</div>
+                <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--accent);">82</div>
+                <div style="font-size:10px;color:var(--accent3);">+9 di atas rata2</div>
+              </div>
+              <div style="width:1px;background:var(--border);"></div>
+              <div>
+                <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">Rata-rata</div>
+                <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--text2);">73</div>
+                <div style="font-size:10px;color:var(--text3);">Semua siswa</div>
+              </div>
+              <div style="width:1px;background:var(--border);"></div>
+              <div>
+                <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">Tertinggi</div>
+                <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--accent4);">95</div>
+                <div style="font-size:10px;color:var(--accent4);">Cluster A</div>
+              </div>
+            </div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>Posisi Persentil</span><span style="color:var(--accent)">Top 18%</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:82%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Analisis Kebiasaan Belajar</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <div style="flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+                <div style="font-size:22px;margin-bottom:6px;">🌅</div>
+                <div style="font-size:11px;font-weight:700;">Waktu Terbaik</div>
+                <div style="font-size:10px;color:var(--accent);">Pagi (07.00–10.00)</div>
+              </div>
+              <div style="flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+                <div style="font-size:22px;margin-bottom:6px;">⏱️</div>
+                <div style="font-size:11px;font-weight:700;">Sesi Ideal</div>
+                <div style="font-size:10px;color:var(--accent3);">45–60 menit</div>
+              </div>
+              <div style="flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+                <div style="font-size:22px;margin-bottom:6px;">🔁</div>
+                <div style="font-size:11px;font-weight:700;">Frekuensi</div>
+                <div style="font-size:10px;color:var(--accent2);">4–5x per minggu</div>
+              </div>
+            </div>
+            <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:14px;font-size:12px;color:var(--accent3);line-height:1.7;">
+              💡 <strong>Rekomendasi AI:</strong> Pola belajarmu sudah bagus! Tingkatkan frekuensi latihan soal untuk mendongkrak prediksi nilai dari 82 ke 88+.
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Faktor Paling Berpengaruh</div>
+            <div class="factor-item">
+              <div class="factor-rank">1</div>
+              <div class="factor-info">
+                <div class="factor-name">Jam Belajar Harian</div>
+                <div class="factor-bar"><div class="factor-fill" style="width:94%;"></div></div>
+              </div>
+              <div class="factor-pct">94%</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-rank">2</div>
+              <div class="factor-info">
+                <div class="factor-name">Nilai Sebelumnya</div>
+                <div class="factor-bar"><div class="factor-fill" style="width:87%;"></div></div>
+              </div>
+              <div class="factor-pct">87%</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-rank">3</div>
+              <div class="factor-info">
+                <div class="factor-name">Tingkat Fokus</div>
+                <div class="factor-bar"><div class="factor-fill" style="width:79%;"></div></div>
+              </div>
+              <div class="factor-pct">79%</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-rank">4</div>
+              <div class="factor-info">
+                <div class="factor-name">Konsistensi</div>
+                <div class="factor-bar"><div class="factor-fill" style="width:68%;"></div></div>
+              </div>
+              <div class="factor-pct">68%</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-rank">5</div>
+              <div class="factor-info">
+                <div class="factor-name">Metode Belajar</div>
+                <div class="factor-bar"><div class="factor-fill" style="width:52%;"></div></div>
+              </div>
+              <div class="factor-pct">52%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIMULASI -->
+    <div class="page" id="page-simulasi">
+      <div class="page-header">
+        <div class="page-title">Simulasi Nilai</div>
+        <div class="page-sub">Ubah parameter belajarmu dan lihat bagaimana nilai akan berubah</div>
+      </div>
+      <div class="sim-grid">
+        <div class="card">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:24px;">Parameter Simulasi</div>
+          <div class="sim-control">
+            <div class="sim-row">
+              <label>Jam Belajar per Hari</label>
+              <input type="range" min="0" max="12" step="0.5" value="4.5" oninput="updateSim()" id="sim-hours">
+              <div class="sim-val" id="sim-hours-v">4.5 jam</div>
+            </div>
+            <div class="sim-row">
+              <label>Tingkat Fokus (1–10)</label>
+              <input type="range" min="1" max="10" step="1" value="8" oninput="updateSim()" id="sim-focus">
+              <div class="sim-val" id="sim-focus-v">8 / 10</div>
+            </div>
+            <div class="sim-row">
+              <label>Frekuensi Latihan (1–10)</label>
+              <input type="range" min="1" max="10" step="1" value="6" oninput="updateSim()" id="sim-freq">
+              <div class="sim-val" id="sim-freq-v">6 / 10</div>
+            </div>
+            <div class="sim-row">
+              <label>Konsistensi (%)</label>
+              <input type="range" min="10" max="100" step="5" value="75" oninput="updateSim()" id="sim-consist">
+              <div class="sim-val" id="sim-consist-v">75%</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:24px;">Prediksi Nilai</div>
+          <div class="sim-score" id="sim-ring" style="--sdeg:295deg;">
+            <div class="sim-score-val">
+              <div class="sim-score-num" id="sim-num">82</div>
+              <div class="sim-score-lbl">Prediksi SVM</div>
+            </div>
+          </div>
+          <div id="sim-delta" class="sim-delta up" style="margin-top:12px;">↑ +5 dari nilai sekarang</div>
+          <div style="margin-top:24px;">
+            <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">Proyeksi per Bulan</div>
+            <div class="chart-container" style="height:100px;" id="sim-mini-chart">
+              <div class="chart-bar" data-val="77" style="height:77%;"></div>
+              <div class="chart-bar" data-val="79" style="height:79%;"></div>
+              <div class="chart-bar" data-val="81" style="height:81%;"></div>
+              <div class="chart-bar" data-val="82" style="height:82%;background:linear-gradient(to top,var(--accent3),var(--accent));"></div>
+            </div>
+            <div class="chart-labels"><span>M+1</span><span>M+2</span><span>M+3</span><span>M+4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIWAYAT -->
+    <div class="page" id="page-riwayat">
+      <div class="page-header">
+        <div class="page-title">Riwayat Analisis</div>
+        <div class="page-sub">Lihat perkembangan performa belajarmu dari waktu ke waktu</div>
+      </div>
+      <div id="riwayat-list">
+        <div class="history-item">
+          <div class="hi-date"><div class="hi-d">28</div><div class="hi-m">Mar 2025</div></div>
+          <div class="hi-divider"></div>
+          <div class="hi-info">
+            <div class="hi-cluster">Cluster B — Visual Learner</div>
+            <div class="hi-score" style="color:var(--accent3);">82 <span style="font-size:13px;color:var(--text2);">/ 100</span></div>
+            <div class="hi-tags"><span class="badge badge-green">↑ Naik 4 poin</span><span class="badge badge-blue">4.5 jam/hari</span></div>
+          </div>
+          <div class="hi-arrow">›</div>
+        </div>
+        <div class="history-item">
+          <div class="hi-date"><div class="hi-d">15</div><div class="hi-m">Feb 2025</div></div>
+          <div class="hi-divider"></div>
+          <div class="hi-info">
+            <div class="hi-cluster">Cluster B — Visual Learner</div>
+            <div class="hi-score" style="color:var(--accent);">78 <span style="font-size:13px;color:var(--text2);">/ 100</span></div>
+            <div class="hi-tags"><span class="badge badge-blue">↑ Naik 3 poin</span><span class="badge badge-blue">4 jam/hari</span></div>
+          </div>
+          <div class="hi-arrow">›</div>
+        </div>
+        <div class="history-item">
+          <div class="hi-date"><div class="hi-d">02</div><div class="hi-m">Jan 2025</div></div>
+          <div class="hi-divider"></div>
+          <div class="hi-info">
+            <div class="hi-cluster">Cluster C — Mixed Learner</div>
+            <div class="hi-score" style="color:var(--accent4);">75 <span style="font-size:13px;color:var(--text2);">/ 100</span></div>
+            <div class="hi-tags"><span class="badge badge-yellow">= Stabil</span><span class="badge badge-blue">3.5 jam/hari</span></div>
+          </div>
+          <div class="hi-arrow">›</div>
+        </div>
+        <div class="history-item">
+          <div class="hi-date"><div class="hi-d">10</div><div class="hi-m">Des 2024</div></div>
+          <div class="hi-divider"></div>
+          <div class="hi-info">
+            <div class="hi-cluster">Cluster C — Mixed Learner</div>
+            <div class="hi-score" style="color:var(--accent4);">72 <span style="font-size:13px;color:var(--text2);">/ 100</span></div>
+            <div class="hi-tags"><span class="badge badge-yellow">↑ Naik 4 poin</span><span class="badge badge-blue">3 jam/hari</span></div>
+          </div>
+          <div class="hi-arrow">›</div>
+        </div>
+        <div class="history-item">
+          <div class="hi-date"><div class="hi-d">05</div><div class="hi-m">Nov 2024</div></div>
+          <div class="hi-divider"></div>
+          <div class="hi-info">
+            <div class="hi-cluster">Cluster D — Passive Learner</div>
+            <div class="hi-score" style="color:var(--accent5);">68 <span style="font-size:13px;color:var(--text2);">/ 100</span></div>
+            <div class="hi-tags"><span class="badge badge-red">Awal penggunaan</span><span class="badge badge-blue">2.5 jam/hari</span></div>
+          </div>
+          <div class="hi-arrow">›</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS TRACKER -->
+    <div class="page" id="page-progress">
+      <div class="page-header">
+        <div class="page-title">Progress Tracker</div>
+        <div class="page-sub">Grafik perkembangan nilai dan konsistensi belajarmu</div>
+      </div>
+      <div class="card" style="margin-bottom:20px;">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Tren Nilai (6 Bulan Terakhir)</div>
+        <div class="chart-container" style="height:220px;">
+          <div class="chart-bar" data-val="68" style="height:68%;"></div>
+          <div class="chart-bar" data-val="72" style="height:72%;"></div>
+          <div class="chart-bar" data-val="70" style="height:70%;"></div>
+          <div class="chart-bar" data-val="75" style="height:75%;"></div>
+          <div class="chart-bar" data-val="78" style="height:78%;"></div>
+          <div class="chart-bar" data-val="82" style="height:82%;background:linear-gradient(to top,var(--accent3),var(--accent));"></div>
+        </div>
+        <div class="chart-labels">
+          <span>Nov '24</span><span>Des '24</span><span>Jan '25</span><span>Feb '25</span><span>Mar '25</span><span>Apr '25</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Konsistensi Belajar</div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">
+            <!-- Heatmap sederhana -->
+            <script>
+              // Ini akan di-render oleh JS di bawah
+            </script>
+          </div>
+          <div id="heatmap" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;"></div>
+          <div style="display:flex;gap:8px;margin-top:12px;align-items:center;font-size:10px;color:var(--text2);">
+            <span>Kurang</span>
+            <div style="display:flex;gap:2px;">
+              <div style="width:10px;height:10px;border-radius:2px;background:var(--border);"></div>
+              <div style="width:10px;height:10px;border-radius:2px;background:rgba(79,142,247,0.3);"></div>
+              <div style="width:10px;height:10px;border-radius:2px;background:rgba(79,142,247,0.6);"></div>
+              <div style="width:10px;height:10px;border-radius:2px;background:var(--accent);"></div>
+            </div>
+            <span>Banyak</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;">Target & Pencapaian</div>
+          <div class="progress-item" style="margin-bottom:10px;">
+            <div class="pi-icon"></div>
+            <div class="pi-info">
+              <div class="pi-name">Target Nilai: 85</div>
+              <div class="prog-bar"><div class="prog-fill" style="width:96%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
+              <div style="font-size:10px;color:var(--text2);margin-top:4px;">82/85 — Hampir tercapai!</div>
+            </div>
+          </div>
+          <div class="progress-item" style="margin-bottom:10px;">
+            <div class="pi-icon"></div>
+            <div class="pi-info">
+              <div class="pi-name">Target Belajar: 5 jam/hari</div>
+              <div class="prog-bar"><div class="prog-fill" style="width:90%;background:linear-gradient(90deg,var(--accent3),#06b6d4);"></div></div>
+              <div style="font-size:10px;color:var(--text2);margin-top:4px;">4.5/5 jam — Bagus!</div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="pi-icon"></div>
+            <div class="pi-info">
+              <div class="pi-name">Target Streak: 30 hari</div>
+              <div class="prog-bar"><div class="prog-fill" style="width:40%;background:linear-gradient(90deg,var(--accent4),var(--accent5));"></div></div>
+              <div style="font-size:10px;color:var(--text2);margin-top:4px;">12/30 hari — Tetap semangat!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAMIFIKASI -->
+    <div class="page" id="page-gamifikasi">
+      <div class="page-header">
+        <div class="page-title">Gamifikasi</div>
+        <div class="page-sub">Kumpulkan XP, naiki level, dan raih badge belajar!</div>
+      </div>
+      <div class="grid-3" style="margin-bottom:24px;">
+        <div class="level-card">
+          <div class="level-num">7</div>
+          <div class="level-name"> Scholar</div>
+          <div class="level-sub">Level aktif kamu sekarang</div>
+          <div style="margin-top:16px;">
+            <div style="font-size:11px;color:var(--text2);margin-bottom:6px;">XP ke Level 8</div>
+            <div class="xp-bar-wrap"><div class="xp-bar" style="width:68%;"></div></div>
+            <div style="font-size:11px;color:var(--accent4);margin-top:4px;">680 / 1000 XP</div>
+          </div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:32px;margin-bottom:12px;">🔥</div>
+          <div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent5);">12</div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Hari Streak</div>
+          <div style="font-size:11px;color:var(--text2);">Rekor terbaik: 18 hari</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:32px;margin-bottom:12px;">🏅</div>
+          <div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent4);">680</div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Total XP</div>
+          <div style="font-size:11px;color:var(--text2);">+120 XP minggu ini</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:20px;"> Koleksi Badge</div>
+        <div class="badge-grid">
+          <div class="badge-item unlocked">
+            <span class="badge-emoji">📚</span>
+            <div class="badge-bname">Rajin Belajar</div>
+            <div class="badge-bdesc">Belajar 7 hari berturut</div>
+          </div>
+          <div class="badge-item unlocked">
+            <span class="badge-emoji">🎯</span>
+            <div class="badge-bname">Nilai 80+</div>
+            <div class="badge-bdesc">Prediksi ≥ 80</div>
+          </div>
+          <div class="badge-item unlocked">
+            <span class="badge-emoji">⚡</span>
+            <div class="badge-bname">Starter</div>
+            <div class="badge-bdesc">Isi kuesioner pertama</div>
+          </div>
+          <div class="badge-item unlocked">
+            <span class="badge-emoji">🔬</span>
+            <div class="badge-bname">Analis</div>
+            <div class="badge-bdesc">Lihat insight 5x</div>
+          </div>
+          <div class="badge-item badge-locked">
+            <span class="badge-emoji">👑</span>
+            <div class="badge-bname">Top 10%</div>
+            <div class="badge-bdesc">Masuk top 10 siswa</div>
+          </div>
+          <div class="badge-item badge-locked">
+            <span class="badge-emoji">💯</span>
+            <div class="badge-bname">Perfect</div>
+            <div class="badge-bdesc">Prediksi nilai 95+</div>
+          </div>
+          <div class="badge-item badge-locked">
+            <span class="badge-emoji">🔥</span>
+            <div class="badge-bname">On Fire</div>
+            <div class="badge-bdesc">Streak 30 hari</div>
+          </div>
+          <div class="badge-item badge-locked">
+            <span class="badge-emoji">🧠</span>
+            <div class="badge-bname">Genius</div>
+            <div class="badge-bdesc">Level 10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <!-- TENTANG APLIKASI -->
+    <div class="page" id="page-tentang">
+      <div class="page-header">
+        <div class="page-title">Tentang Aplikasi</div>
+        <div class="page-sub">Deskripsi, algoritma, dan visi misi EduInsight</div>
+      </div>
+      <div class="card" style="margin-bottom:20px;">
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:12px;">Deskripsi Aplikasi</div>
+        <p style="color:var(--text2);font-size:14px;line-height:1.8;margin-bottom:16px;">EduInsight adalah aplikasi analisis performa belajar berbasis Machine Learning yang dirancang untuk membantu siswa memahami pola belajar mereka, memprediksi hasil akademik, dan mendapatkan rekomendasi belajar yang dipersonalisasi.</p>
+        <p style="color:var(--text2);font-size:14px;line-height:1.8;">Aplikasi ini menggabungkan dua pendekatan ML utama: <strong style="color:var(--accent)">Unsupervised Learning</strong> (K-Means Clustering) untuk mengelompokkan tipe siswa, dan <strong style="color:var(--accent2)">Supervised Learning</strong> (Support Vector Machine) untuk memprediksi nilai ujian berdasarkan kebiasaan belajar.</p>
+      </div>
+      <div class="card" style="margin-bottom:20px;">
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:16px;"> Algoritma yang Digunakan</div>
+        <div class="grid-2">
+          <div style="background:rgba(79,142,247,0.08);border:1px solid rgba(79,142,247,0.2);border-radius:12px;padding:18px;">
+            <div style="font-weight:700;margin-bottom:8px;">Unsupervised Learning</div>
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--accent);margin-bottom:8px;">K-Means Clustering</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+              <li style="font-size:12px;color:var(--text2);">• Mengelompokkan siswa tanpa label awal</li>
+              <li style="font-size:12px;color:var(--text2);">• Mengidentifikasi tipe belajar unik</li>
+              <li style="font-size:12px;color:var(--text2);">• Cluster A: High Achiever</li>
+              <li style="font-size:12px;color:var(--text2);">• Cluster B: Visual Learner</li>
+              <li style="font-size:12px;color:var(--text2);">• Cluster C: Mixed Learner</li>
+              <li style="font-size:12px;color:var(--text2);">• Cluster D: Passive Learner</li>
+            </ul>
+          </div>
+          <div style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:12px;padding:18px;">
+            <div style="font-weight:700;margin-bottom:8px;"> Supervised Learning</div>
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--accent2);margin-bottom:8px;">Support Vector Machine</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+              <li style="font-size:12px;color:var(--text2);">• Prediksi nilai ujian (0–100)</li>
+              <li style="font-size:12px;color:var(--text2);">• Input: 5 fitur + cluster label</li>
+              <li style="font-size:12px;color:var(--text2);">• Kernel: RBF (Radial Basis Function)</li>
+              <li style="font-size:12px;color:var(--text2);">• Akurasi model: ~89%</li>
+              <li style="font-size:12px;color:var(--text2);">• Training set: 10.000+ data siswa</li>
+              <li style="font-size:12px;color:var(--text2);">• Cross-validation: 5-fold</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:16px;">Visi & Misi</div>
+        <div class="vm-card">
+          <div class="vm-item">
+            <div class="vm-icon"></div>
+            <div class="vm-title">Visi</div>
+            <p class="vm-desc">Menjadi platform edukasi berbasis AI terdepan di Indonesia yang membantu setiap siswa mencapai potensi akademik terbaik mereka melalui analisis data dan rekomendasi yang personal dan akurat.</p>
+          </div>
+          <div class="vm-item">
+            <div class="vm-icon"></div>
+            <div class="vm-title">Misi</div>
+            <p class="vm-desc">Memberikan insight berbasis data tentang gaya belajar siswa, memprediksi performa akademik dengan akurasi tinggi, dan menyediakan rekomendasi belajar yang dipersonalisasi untuk setiap tipe siswa.</p>
+          </div>
+          <div class="vm-item">
+            <div class="vm-icon"></div>
+            <div class="vm-title">Nilai Utama</div>
+            <p class="vm-desc">Akurasi, Personalisasi, Aksesibilitas. Kami percaya bahwa setiap siswa bisa sukses dengan pendekatan belajar yang tepat dan dukungan data yang akurat.</p>
+          </div>
+          <div class="vm-item">
+            <div class="vm-icon"></div>
+            <div class="vm-title">Tujuan</div>
+            <p class="vm-desc">Menurunkan angka kegagalan akademik di Indonesia melalui intervensi berbasis data, membantu guru memahami pola belajar siswa, dan meningkatkan kualitas pendidikan secara menyeluruh.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- PROCESSING MODAL -->
+<div class="modal-overlay" id="proc-modal">
+  <div class="modal-box">
+    <div class="modal-spinner"></div>
+    <div class="modal-title">AI Sedang Memproses...</div>
+    <div class="modal-sub">Model Machine Learning sedang menganalisis data belajarmu</div>
+    <div class="modal-steps">
+      <div class="modal-step"><div class="modal-step-dot done" id="ms1"></div>Preprocessing & normalisasi data</div>
+      <div class="modal-step"><div class="modal-step-dot active" id="ms2"></div>K-Means Clustering → tipe belajar</div>
+      <div class="modal-step"><div class="modal-step-dot" id="ms3"></div>Feature engineering cluster label</div>
+      <div class="modal-step"><div class="modal-step-dot" id="ms4"></div>SVM → prediksi nilai ujian</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== DATA ==========
+const DEMO = { email: 'demo@eduinsight.id', pass: 'demo123', name: 'Ahmad Rizky' };
+let currentUser = null;
+let qData = { hours:3, method:null, focus:7, prev:75, consistency:null };
+
+// ========== CHANNELS ==========
+const channels = [
+  {
+    id:'kelasTerbuka', emoji:'📐', bg:'linear-gradient(135deg,#1a3a6e,#0f2044)',
+    subject:'Matematika', name:'Kelas Terbuka',
+    desc:'Mengajarkan matematika hingga level kuliah dengan penjelasan sistematis, fokus ke konsep dan logika bukan hafalan.',
+    url:'https://www.youtube.com/@KelasTerbukaChannel', file:'kelasterbuka.jpg'
+  },
+  {
+    id:'webProg', emoji:'💻', bg:'linear-gradient(135deg,#1a3d1a,#0d2b0d)',
+    subject:'Coding / Web Dev', name:'Web Programming UNPAS',
+    desc:'Membahas web development dari HTML, CSS, JavaScript hingga advanced dengan banyak project nyata.',
+    url:'https://www.youtube.com/@sandhikagalih', file:'unpas.jpg'
+  },
+  {
+    id:'hujanTanda', emoji:'🔬', bg:'linear-gradient(135deg,#1e1a3d,#120d2b)',
+    subject:'Fisika', name:'Hujan Tanda Tanya',
+    desc:'Channel sains yang menjelaskan fisika dan fenomena alam dengan animasi dan storytelling yang mudah dipahami.',
+    url:'https://www.youtube.com/@HujanTandaTanya', file:'hujantatanya.jpg'
+  },
+  {
+    id:'cerdasKimia', emoji:'⚗️', bg:'linear-gradient(135deg,#3d1a1a,#2b0d0d)',
+    subject:'Kimia', name:'Cerdas Kimia',
+    desc:'Fokus pelajaran kimia SMA seperti stoikiometri, reaksi, dan konsep dasar dengan latihan soal yang jelas.',
+    url:'https://www.youtube.com/@CerdasKimia', file:'cerdaskimia.jpg'
+  },
+  {
+    id:'zenius', emoji:'🧬', bg:'linear-gradient(135deg,#1a3d2b,#0d2b1a)',
+    subject:'Biologi', name:'Zenius Education',
+    desc:'Membahas biologi dengan pendekatan konsep dan logika agar mengerti "kenapa" bukan sekadar hafal materi.',
+    url:'https://www.youtube.com/@ZeniusEducation', file:'zenius.jpg'
+  },
+  {
+    id:'doddy', emoji:'📊', bg:'linear-gradient(135deg,#3d2e1a,#2b1e0d)',
+    subject:'Ekonomi', name:'Doddy Bicara Investasi',
+    desc:'Belajar ekonomi, keuangan, dan investasi dengan bahasa santai yang cocok untuk pemula.',
+    url:'https://www.youtube.com/@DoddyBicaraInvestasi', file:'doddy.jpg'
+  },
+  {
+    id:'sejarahInd', emoji:'📜', bg:'linear-gradient(135deg,#2e1a0d,#1e0d00)',
+    subject:'Sejarah', name:'Sejarah Indonesia',
+    desc:'Membahas sejarah Indonesia dan dunia dengan gaya narasi ringan dan mudah diikuti.',
+    url:'https://www.youtube.com/@SejarahIndonesia', file:'sejarahindonesia.jpg'
+  },
+  {
+    id:'kampungInggris', emoji:'🇬🇧', bg:'linear-gradient(135deg,#0d1a3d,#06102b)',
+    subject:'Bahasa Inggris', name:'Kampung Inggris LC',
+    desc:'Belajar English dari basic hingga speaking dengan metode ala Kampung Inggris Pare.',
+    url:'https://www.youtube.com/@KampungInggrisLC', file:'kampunginggris.jpg'
+  },
+  {
+    id:'kokBisa', emoji:'🧠', bg:'linear-gradient(135deg,#1a0d3d,#10062b)',
+    subject:'Sains Umum', name:'Kok Bisa?',
+    desc:'Channel animasi yang menjawab pertanyaan tentang dunia, sains, dan kehidupan sehari-hari.',
+    url:'https://www.youtube.com/@KokBisa', file:'kokbisa.jpg'
+  },
+  {
+    id:'codepolitan', emoji:'⚙️', bg:'linear-gradient(135deg,#0d2b3d,#061a2b)',
+    subject:'Teknologi', name:'Codepolitan',
+    desc:'Membahas dunia IT, programming, AI, dan teknologi modern dengan update tren industri terkini.',
+    url:'https://www.youtube.com/@CodePolitan', file:'codepoilitan.jpg'
+  }
+];
+
+// ========== INIT ==========
+window.onload = () => {
+  renderChannels();
+  renderHeatmap();
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(() => {
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('login-page').classList.add('show');
+    }, 600);
+  }, 2200);
+};
+
+// ========== LOGIN ==========
+function fillDemo() {
+  document.getElementById('login-email').value = DEMO.email;
+  document.getElementById('login-pass').value = DEMO.pass;
+}
+
+function doLogin() {
+  const e = document.getElementById('login-email').value.trim();
+  const p = document.getElementById('login-pass').value.trim();
+  const err = document.getElementById('login-err');
+  if (!e || !p) { showErr('Isi email dan password terlebih dahulu!'); return; }
+  if ((e === DEMO.email || e === 'demo') && p === DEMO.pass) {
+    currentUser = DEMO;
+    document.getElementById('login-page').classList.remove('show');
+    document.getElementById('app').classList.add('show');
+    document.getElementById('sb-name').textContent = DEMO.name;
+    document.getElementById('sb-av').textContent = DEMO.name[0];
+    document.getElementById('dash-name').textContent = DEMO.name.split(' ')[0];
+    err.style.display = 'none';
+  } else {
+    showErr('Email/password salah. Coba akun demo!');
+  }
+}
+function showErr(msg) {
+  const err = document.getElementById('login-err');
+  err.textContent = msg; err.style.display = 'block';
+}
+document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+document.getElementById('login-email').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogout() {
+  document.getElementById('app').classList.remove('show');
+  document.getElementById('login-page').classList.add('show');
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-pass').value = '';
+}
+
+// ========== NAVIGATION ==========
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if(n.getAttribute('onclick')?.includes("'"+id+"'")) n.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+
+// ========== KUESIONER ==========
+let currentStep = 1;
+const totalSteps = 5;
+
+function nextStep(from) {
+  if(from===2 && !qData.method) { alert('Pilih metode belajarmu!'); return; }
+  if(from===5 && !qData.consistency) { alert('Pilih konsistensi belajarmu!'); return; }
+  document.getElementById('q-step-'+from).classList.remove('active');
+  currentStep = from + 1;
+  document.getElementById('q-step-'+currentStep).classList.add('active');
+  document.getElementById('q-prog').style.width = (currentStep/totalSteps*100)+'%';
+}
+function prevStep(from) {
+  document.getElementById('q-step-'+from).classList.remove('active');
+  currentStep = from - 1;
+  document.getElementById('q-step-'+currentStep).classList.add('active');
+  document.getElementById('q-prog').style.width = (currentStep/totalSteps*100)+'%';
+}
+function selectOpt(el, key, val) {
+  el.closest('.q-options').querySelectorAll('.q-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  qData[key.replace('q-','')] = val;
+}
+function updateFocusLabel(v) {
+  document.getElementById('q-focus-val').textContent = v+' / 10';
+  const labels = ['','Sangat Tidak Fokus','Tidak Fokus','Kurang Fokus','Hampir Fokus','Cukup Fokus','Fokus','Cukup Fokus','Fokus Baik','Sangat Fokus','Fokus Penuh! 🎯'];
+  document.getElementById('q-focus-lbl').textContent = labels[v] || '';
+}
+function submitQuestionnaire() {
+  const modal = document.getElementById('proc-modal');
+  modal.classList.add('show');
+  const steps = ['ms1','ms2','ms3','ms4'];
+  steps.forEach(s => { document.getElementById(s).classList.remove('done','active'); });
+  let i = 0;
+  function tick() {
+    if(i > 0) { document.getElementById(steps[i-1]).classList.remove('active'); document.getElementById(steps[i-1]).classList.add('done'); }
+    if(i < steps.length) { document.getElementById(steps[i]).classList.add('active'); i++; setTimeout(tick, 900); }
+    else {
+      setTimeout(() => {
+        modal.classList.remove('show');
+        // Reset kuesioner
+        currentStep = 1;
+        document.querySelectorAll('.q-step').forEach(s => s.classList.remove('active'));
+        document.getElementById('q-step-1').classList.add('active');
+        document.getElementById('q-prog').style.width = '20%';
+        showPage('hasil');
+      }, 600);
+    }
+  }
+  tick();
+}
+
+// ========== SIMULASI ==========
+function updateSim() {
+  const h = parseFloat(document.getElementById('sim-hours').value);
+  const f = parseInt(document.getElementById('sim-focus').value);
+  const fr = parseInt(document.getElementById('sim-freq').value);
+  const c = parseInt(document.getElementById('sim-consist').value);
+  document.getElementById('sim-hours-v').textContent = h+' jam';
+  document.getElementById('sim-focus-v').textContent = f+' / 10';
+  document.getElementById('sim-freq-v').textContent = fr+' / 10';
+  document.getElementById('sim-consist-v').textContent = c+'%';
+  // Simulasi SVM sederhana
+  const base = 40;
+  const score = Math.min(100, Math.round(base + h*4 + f*2 + fr*1.5 + c*0.1));
+  document.getElementById('sim-num').textContent = score;
+  const deg = Math.round(score/100*360);
+  document.getElementById('sim-ring').style.setProperty('--sdeg', deg+'deg');
+  const delta = score - 77;
+  const deltaEl = document.getElementById('sim-delta');
+  if(delta > 0) { deltaEl.textContent = '↑ +'+delta+' dari nilai awal'; deltaEl.className = 'sim-delta up'; }
+  else if(delta < 0) { deltaEl.textContent = '↓ '+delta+' dari nilai awal'; deltaEl.className = 'sim-delta same'; }
+  else { deltaEl.textContent = '= Sama dengan nilai awal'; deltaEl.className = 'sim-delta same'; }
+}
+
+// ========== CHANNELS ==========
+function renderChannels() {
+  const grid = document.getElementById('channel-grid');
+  grid.innerHTML = channels.map(ch => `
+    <div class="channel-card">
+      <div class="ch-img" style="background:${ch.bg};">
+        ${ch.file
+          ? `<img src="${ch.file}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="font-size:52px;display:none;align-items:center;justify-content:center;width:100%;height:100%;">${ch.emoji}</span>`
+          : `<span style="font-size:52px;">${ch.emoji}</span>`
+        }
+      </div>
+      <div class="ch-body">
+        <div class="ch-subject">${ch.subject}</div>
+        <div class="ch-name">${ch.name}</div>
+        <div class="ch-desc">${ch.desc}</div>
+        <a href="${ch.url}" target="_blank" rel="noopener" class="ch-btn">
+          <span>▶</span> Buka YouTube
+        </a>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ========== HEATMAP ==========
+function renderHeatmap() {
+  const hm = document.getElementById('heatmap');
+  if(!hm) return;
+  const levels = [0,1,2,3];
+  for(let i=0;i<49;i++) {
+    const lv = levels[Math.floor(Math.random()*levels.length)];
+    const colors = ['var(--border)','rgba(79,142,247,0.3)','rgba(79,142,247,0.6)','var(--accent)'];
+    const d = document.createElement('div');
+    d.style.cssText = `width:100%;aspect-ratio:1;border-radius:2px;background:${colors[lv]};`;
+    hm.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>
